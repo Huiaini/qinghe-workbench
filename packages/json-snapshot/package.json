@@ -1,0 +1,10 @@
+{
+  "name": "@yanyu03/json-snapshot",
+  "version": "1.0.0",
+  "description": "Dependency-free shallow change tracking for JSON records",
+  "license": "MIT",
+  "author": "yanyu03",
+  "type": "module",
+  "exports": "./index.js",
+  "scripts": { "test": "node --test index.test.js" }
+}

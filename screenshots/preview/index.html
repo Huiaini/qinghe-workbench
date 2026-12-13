@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青禾教学台 · 本地版预览</title>
+<style>
+body{margin:2vw;background:#f4f6fa;color:#17263c;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1700px;margin:auto}
+h1{font-size:24px;margin:0}
+p{color:#50637d;margin:4px 0}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;min-width:0}
+img{width:100%;border-radius:8px;border:1px solid #d5dce8}
+figcaption{margin-bottom:6px;color:#50637d}
+h2{font-size:18px;margin:24px 0 6px}
+@media(max-width:850px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>青禾教学台 Plus</h1>
+<p>示例数据 · Edge 浏览器 · 1440 × 900　点击截图查看原图</p>
+<h2>今日安排</h2><a href="daily.png"><img src="daily.png" alt="今日安排"></a></main>
+<script>
+for(const [page,title] of Object.entries({students:'学生名单','student-form':'添加学生',classroom:'课堂',analysis:'成绩分析',settings:'个人设置',welcome:'欢迎页'})){
+  document.querySelector('main').insertAdjacentHTML('beforeend','<h2>'+title+'</h2><section>'+['before-',''].map(prefix=>{
+    const file=prefix+page+'.png';
+    return '<figure><figcaption>'+(prefix?'早期布局 · 示例数据':'青禾本地版 · 示例数据')+'</figcaption><a href="'+file+'"><img src="'+file+'" alt="'+title+'"></a></figure>';
+  }).join('')+'</section>');
+}
+</script>
+</html>

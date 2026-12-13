@@ -1,0 +1,35 @@
+{
+  "name": "qinghe-workbench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/*.test.js packages/json-snapshot/index.test.js",
+    "smoke": "node tests/smoke.js",
+    "start": "node server/index.js",
+    "smoke:sql": "node tests/sql-browser.js",
+    "preview": "node tests/preview.js",
+    "perf": "node tests/perf.js",
+    "features": "node tests/features.js",
+    "check": "vue-tsc --noEmit && prettier --check src/client tsconfig.json"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.1",
+    "bootstrap": "5.3.9",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "postcss": "^8.5.35",
+    "prettier": "3.10.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vue-tsc": "3.4.1"
+  },
+  "version": "7.0.0-alpha.1",
+  "dependencies": {
+    "pinia": "3.0.4",
+    "vue": "3.5.46",
+    "vue-router": "4.6.5"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

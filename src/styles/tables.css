@@ -1,0 +1,158 @@
+/* ---------- 表格 ---------- */
+.tbl-wrap {
+  background: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: auto;
+}
+.table {
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--text-xs);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.table th,
+.table td {
+  white-space: nowrap;
+}
+.table th.sortable {
+  cursor: pointer;
+}
+.table th.sortable:hover {
+  color: var(--ink);
+}
+.table tr.click {
+  cursor: pointer;
+}
+.table .r {
+  text-align: right;
+}
+.table .c {
+  text-align: center;
+}
+.table .nm {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+.table .nm .ava {
+  border-radius: 50%;
+}
+.filterbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.filterbar .form-control {
+  width: 220px;
+  height: 34px;
+}
+
+/* 成绩录入表 */
+.score-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.exam-item {
+  background: #fff;
+  border-radius: 14px;
+  padding: var(--space-md) 14px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.exam-item:hover {
+  box-shadow:
+    0 0 0 1px var(--line2),
+    0 4px 14px rgba(0, 0, 0, 0.04);
+}
+.exam-item.on {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.exam-item .t {
+  font-weight: 600;
+  font-size: var(--text-base);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.exam-item .m {
+  font-size: var(--text-xs);
+  color: var(--ink3);
+  margin-top: 2px;
+}
+.prog {
+  height: 4px;
+  background: var(--fill);
+  border-radius: 4px;
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 4px;
+}
+.grid-tbl td.cell {
+  padding: 0;
+}
+.grid-tbl input {
+  width: 100%;
+  min-width: 64px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-family: var(--num);
+  font-size: 13.5px;
+  outline: none;
+  border-radius: 0;
+}
+.grid-tbl input:focus {
+  background: var(--blue-soft);
+  box-shadow: 0 0 0 1.5px var(--blue) inset;
+}
+.grid-tbl input.bad {
+  color: var(--red);
+  background: var(--red-soft);
+}
+.grid-tbl input.miss {
+  color: var(--amber);
+}
+.grid-tbl input.low {
+  color: var(--red);
+}
+.grid-tbl th small {
+  color: var(--ink3);
+  font-weight: 400;
+}
+.grid-tbl td.tot {
+  font-family: var(--num);
+  font-weight: 600;
+  text-align: center;
+}
+.grid-tbl td.rk {
+  font-family: var(--num);
+  color: var(--ink2);
+  text-align: center;
+}
+.paste-hint {
+  font-size: 12.5px;
+  color: var(--ink2);
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  box-shadow: 0 0 0 1px var(--line);
+  margin-bottom: var(--space-md);
+  gap: 10px;
+}

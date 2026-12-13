@@ -1,0 +1,116 @@
+/* ---------- 响应式（PC 为主） ---------- */
+@media (max-width: 1440px) {
+  :root {
+    --rail-w: 272px;
+    --side-w: 216px;
+  }
+  .page {
+    padding: 22px var(--space-xl) 36px;
+  }
+}
+@media (max-width: 1280px) {
+  .app.with-rail {
+    grid-template-columns: var(--side-w) 1fr;
+  }
+  .app.with-rail .rail {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 300px;
+    background: var(--bg);
+    z-index: 50;
+    box-shadow: var(--sh-pop);
+    padding-left: 22px;
+    transform: translateX(100%);
+    transition: transform 0.25s;
+  }
+  .app.rail-open .rail {
+    transform: none;
+  }
+  .rail-toggle {
+    display: inline-flex;
+  }
+  .top-tools {
+    right: 112px;
+  }
+  .app.with-rail .rail {
+    padding-top: 60px;
+  }
+  .tpl-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 1080px) {
+  :root {
+    --side-w: 64px;
+  }
+  .brand-name,
+  .brand-sub,
+  .nav a span.t,
+  .nav-label,
+  .recent,
+  .me-name,
+  .me-sub,
+  .me .gear,
+  .sign,
+  .search,
+  .nav .cnt {
+    display: none;
+  }
+  .nav a {
+    justify-content: center;
+    padding: 0;
+  }
+  .brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .score-layout {
+    grid-template-columns: 1fr;
+  }
+  .grid2, .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .set-layout {
+    grid-template-columns: 1fr;
+  }
+  .set-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .dock .seg button {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .tpl-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .small-mult {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .class-title {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  body {
+    overflow: visible;
+  }
+}

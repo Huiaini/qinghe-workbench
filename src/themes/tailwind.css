@@ -1,0 +1,91 @@
+/* Tailwind v4 组件层。禁用 Preflight，保留工作台布局和课件导出的独立样式。 */
+:root {
+  --bg: var(--color-slate-50);
+  --side: var(--color-white);
+  --ink: var(--color-slate-900);
+  --ink2: var(--color-slate-600);
+  --ink3: var(--color-slate-500);
+  --line: var(--color-slate-200);
+  --fill: var(--color-slate-100);
+  --blue: var(--color-indigo-600);
+  --blue-soft: var(--color-indigo-50);
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors whitespace-nowrap text-[13px] px-4 h-[34px];
+}
+.btn-primary {
+  @apply bg-indigo-600 text-white shadow-sm;
+}
+.btn-primary:hover {
+  @apply bg-indigo-700;
+}
+.btn-light {
+  @apply bg-white text-slate-700 ring-1 ring-inset ring-slate-200;
+}
+.btn-light:hover {
+  @apply bg-slate-50;
+}
+.btn-danger {
+  @apply bg-rose-600 text-white;
+}
+.form-control,
+.form-select {
+  @apply w-full box-border border-0 px-3 py-2 rounded-lg bg-white text-slate-900 ring-1 ring-inset ring-slate-300;
+}
+.form-control:focus,
+.form-select:focus {
+  @apply ring-2 ring-inset ring-indigo-500;
+}
+.card,
+.tbl-wrap {
+  @apply rounded-xl bg-white shadow-sm ring-1 ring-slate-200;
+}
+.card-title,
+.page-title {
+  @apply font-semibold text-slate-900;
+}
+.nav a.on {
+  @apply rounded-lg bg-indigo-50 text-indigo-700 font-semibold;
+}
+.table th {
+  @apply bg-slate-50 font-semibold text-slate-600;
+}
+.table td {
+  @apply border-slate-100;
+}
+.table tbody tr:hover td {
+  @apply bg-indigo-50;
+}
+.w-mode button.on {
+  @apply bg-indigo-50 text-indigo-800 ring-1 ring-indigo-500;
+}
+.theme-picker {
+  @apply text-slate-600;
+}
+
+.btn.btn-sm {
+  @apply px-3 h-7 text-xs;
+}
+.btn.btn-xs {
+  @apply h-6 px-2 text-xs;
+}
+.btn.btn-icon {
+  @apply px-0;
+}
+.btn-ghost:hover {
+  @apply bg-slate-100;
+}
+.btn:disabled {
+  @apply opacity-50 pointer-events-none;
+}
+.badge {
+  @apply inline-flex items-center h-[22px] px-2 rounded-md text-xs whitespace-nowrap;
+}
+.table {
+  @apply w-full;
+}
+.table th,
+.table td {
+  @apply px-3 py-2 border-b border-solid border-slate-100;
+  border-width: 0 0 1px;
+}

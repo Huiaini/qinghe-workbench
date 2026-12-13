@@ -1,0 +1,67 @@
+/* ===== v3.0 教室视角 ===== */
+.scene-svg.flip .seat .arm {
+  transform-origin: -14px 16px;
+}
+.scene-svg.flip .seat:hover .head,
+.scene-svg.flip .seat.turn .head {
+  transform: translateY(-3px) rotate(-4deg);
+}
+.scene-svg.flip .seat .eyes {
+  transition: transform 0.3s;
+}
+.scene-svg.flip .seat.turn .eyes {
+  transform: translateX(1.6px);
+}
+.view-pick {
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: 14px;
+}
+.view-pick button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 14px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line2) inset;
+  text-align: left;
+  transition: box-shadow 0.15s;
+}
+.view-pick button svg {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.view-pick button:hover {
+  box-shadow: 0 0 0 1px #c9c9c6 inset;
+}
+.view-pick button.on {
+  box-shadow: 0 0 0 2px var(--ink) inset;
+}
+.view-pick b {
+  font-size: 14.5px;
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+.view-pick b span {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink3);
+}
+.view-pick small {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+.mini-room.flip {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.mini-room.flip .podium-row {
+  flex-direction: row-reverse;
+}
+.mini-room.flip .mini-class {
+  transform: rotate(180deg);
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>青禾教学台 Plus · 本地改编版</title>
+    <meta name="description" content="青禾教学台，基于赛博老爸的教师班主任工作台改编。按日安排课程、作业和班级事务。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22brand-mark%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%2310665b%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2214%22%20r%3D%226%22%20fill%3D%22%23ffd594%22%2F%3E%3Cpath%20fill%3D%22%23b5e5cd%22%20d%3D%22M8%2014q17%201%2017%2017Q9%2029%208%2014%22%2F%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M8%2030c9-1%2013%203%2016%206%201-8%208-14%2017-14-1%2011-9%2016-17%2018-6-4-12-4-16-4z%22%2F%3E%3C%2Fsvg%3E" />
+    <link rel="stylesheet" href="./dist/app.css" />
+    <link id="theme-sheet" rel="stylesheet" />
+    <script defer src="./dist/app.js"></script>
+  </head>
+  <body>
+    <output hidden id="sync-status" role="status"></output>
+    <div id="app" class="app"></div>
+    <div id="drawerHost"></div>
+    <div id="modalHost"></div>
+    <div id="hcard" class="hcard" role="tooltip"></div>
+    <div id="tip" class="tip"></div>
+    <section hidden class="recovery" id="recovery">
+      <h1>无法读取本机数据</h1>
+      <p>原数据已保留。请先下载原始文件，再检查或修复备份。</p>
+      <button class="btn btn-primary" id="download">下载原始数据</button>
+    </section>
+    <div id="onboard"></div>
+  </body>
+</html>

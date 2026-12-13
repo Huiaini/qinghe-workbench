@@ -1,0 +1,209 @@
+/* ---------- 班级管理 / 桌椅排列 ---------- */
+.seg-add {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--ink2);
+  font-size: var(--text-sm);
+}
+.seg-add:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.seg-add svg {
+  width: 15px;
+  height: 15px;
+}
+.cls-gear {
+  gap: 6px;
+  height: 34px;
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line2),
+    0 2px 8px rgba(0, 0, 0, 0.03);
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.cls-gear:hover {
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px #cfcfcc,
+    0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.cls-gear svg {
+  width: 15px;
+  height: 15px;
+}
+.chip-add {
+  height: 30px;
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--ink2);
+  box-shadow: 0 0 0 1px dashed var(--line2);
+  border: 1px dashed #cfcfcc;
+}
+.chip-add:hover {
+  color: var(--ink);
+  border-color: var(--ink3);
+}
+.chip-add svg {
+  width: 14px;
+  height: 14px;
+}
+.cf-lay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+.cf-ctl .field:last-child {
+  margin-bottom: 0;
+}
+.cf-prev {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 14px;
+  min-height: 220px;
+}
+.mini-room {
+  max-width: 100%;
+  overflow: auto;
+}
+.mini-room .podium {
+  font-size: 11px;
+  color: var(--ink3);
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 18px;
+  box-shadow: 0 0 0 1px var(--line2);
+}
+.mini-room .mini-class {
+  background: transparent;
+  padding: 0;
+  gap: var(--space-xs) 2px;
+}
+.mini-room .mini-class i {
+  width: 14px;
+  height: 11px;
+}
+.mini-room .mini-class i.on {
+  background: var(--ink);
+  box-shadow: none;
+}
+.cf-warn {
+  font-size: var(--text-xs);
+  color: #a86c00;
+  background: var(--amber-soft);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+}
+.cf-tip {
+  font-size: var(--text-xs);
+  color: var(--ink3);
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--fill);
+  padding: 3px;
+}
+.stepper button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink2);
+}
+.stepper button:hover:not(:disabled) {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line2);
+}
+.stepper button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.stepper b {
+  min-width: 40px;
+  text-align: center;
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .cf-lay {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 调座位 / 讲台两边的座位 ---------- */
+.stage.seat-mode .seat.has {
+  cursor: grab;
+}
+.stage.seat-mode .seat.side .hit {
+  fill: rgba(242, 167, 27, 0.07);
+}
+.drag-ghost {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.drag-ghost .ava {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.drag-ghost span {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+.side-ctl {
+  gap: 10px;
+}
+.side-ctl > span {
+  font-size: var(--text-sm);
+  color: var(--ink2);
+}
+.side-ctl > span:not(:first-child) {
+  margin-left: var(--space-sm);
+}
+.side-row-ctl {
+  padding: var(--space-xs) 0;
+  font-size: var(--text-sm);
+}
+.side-row-ctl .stepper {
+  height: 34px;
+}
+.side-row-ctl .stepper button {
+  width: 28px;
+  height: 28px;
+}
+.mini-side {
+  gap: 2px;
+}
+.mini-room .mini-class i.sd,
+.mini-side i {
+  display: block;
+  width: 14px;
+  height: 11px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e8b54a;
+}
+.mini-side i.on {
+  background: var(--amber);
+  box-shadow: none;
+}

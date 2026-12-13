@@ -1,0 +1,187 @@
+/* ---------- 打印排版 ---------- */
+.modal.pl-modal {
+  width: min(1280px, calc(100vw - 32px));
+  height: calc(100vh - 40px);
+}
+.pl-modal .modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.pl {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: var(--space-lg);
+  height: 100%;
+  min-height: 0;
+}
+.pl-set {
+  overflow-y: auto;
+  padding: 2px 6px var(--space-lg) 2px;
+  min-height: 0;
+}
+.pl-sec {
+  margin-bottom: 14px;
+}
+.pl-row {
+  grid-template-columns: auto auto;
+  gap: 0 var(--space-md);
+  justify-content: start;
+}
+.pl-k {
+  font-size: 12.5px;
+  margin-bottom: 6px;
+}
+.pl-k small {
+  font-weight: 400;
+  color: var(--ink3);
+  font-size: 11.5px;
+  margin-top: 1px;
+}
+.pl-seg button {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+.pl-set .form-control {
+  height: 34px;
+  font-size: var(--text-sm);
+}
+.pl-set textarea.form-control {
+  font-size: 12.5px;
+}
+.pl-range {
+  accent-color: var(--ink);
+}
+.pl-qs {
+  max-height: 260px;
+  overflow-y: auto;
+}
+.pl-q {
+  gap: 6px;
+  font-size: 12.5px;
+  padding: 3px 6px;
+  border-radius: var(--r-sm);
+  background: var(--fill);
+}
+.pl-q.own {
+  background: var(--blue-soft);
+}
+.pl-q .num {
+  width: 26px;
+  font-weight: 600;
+}
+.pl-q .grow {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-q .form-control {
+  width: 56px;
+  height: 28px;
+  text-align: center;
+  padding: 0 var(--space-xs);
+  background: #fff;
+}
+.pl-prev {
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line2);
+  background: #e9e9e6;
+}
+.pl-bar {
+  gap: 10px;
+  padding: var(--space-sm) 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+.pl-frame {
+  flex: 1;
+  min-height: 0;
+}
+.pl-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #e9e9e6;
+}
+.pl-tip {
+  font-size: var(--text-xs);
+}
+@media (max-width: 1080px) {
+  .pl {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(360px, 1fr);
+    overflow-y: auto;
+  }
+  .pl-set {
+    overflow: visible;
+  }
+}
+
+/* ===== v4.0 侧边栏：菜单多了，屏幕矮的时候先收「最近对话」，再让菜单自己滚 ===== */
+.side > .nav {
+  flex: 0 1 auto;
+  min-height: 96px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dcdcda transparent;
+  margin-right: -6px;
+  padding-right: 6px;
+}
+.side > .nav::-webkit-scrollbar {
+  width: 4px;
+}
+.side > .nav::-webkit-scrollbar-thumb {
+  background: #dcdcda;
+  border-radius: 4px;
+}
+.recent {
+  flex: 0 1000 auto;
+}
+@media (max-height: 900px) {
+  .side-demo {
+    padding: var(--space-sm) 10px;
+    font-size: 0;
+    margin-bottom: 6px;
+  }
+  .side-demo b {
+    font-size: var(--text-xs);
+    margin: 0;
+  }
+  .side-demo .btn {
+    margin-top: 6px;
+  }
+  .side-foot {
+    padding-top: 6px;
+  }
+}
+@media (max-height: 820px) {
+  .side > .nav a,
+  .side > .nav button {
+    height: 31px;
+  }
+  .side > .nav .nav-sub a {
+    height: 27px;
+  }
+  .side > .nav-label,
+  .side > .recent {
+    display: none;
+  }
+  .side {
+    padding-top: 14px;
+  }
+  .brand {
+    padding-bottom: 10px;
+  }
+  .search {
+    margin-bottom: var(--space-sm);
+  }
+}

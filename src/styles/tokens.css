@@ -1,0 +1,47 @@
+/* =========================================================
+   教师班主任工作台 v6.0 · 白色科技感
+   ========================================================= */
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --bg: #f5f5f4;
+  --side: #fbfbfa;
+  --panel: #ffffff;
+  --ink: #171717;
+  --ink2: #5c5c5a;
+  --ink3: #9a9a97;
+  --line: #ececea;
+  --line2: #e2e2df;
+  --fill: #f3f3f2;
+  --fill2: #ebebea;
+  --blue: #2f7ff0;
+  --blue-soft: #e8f1fe;
+  --red: #e5483b;
+  --red-soft: #fdecea;
+  --amber: #e89a0c;
+  --amber-soft: #fdf3df;
+  --green: #1d9a57;
+  --green-soft: #e6f5ec;
+  --tag-bg: #f8eee8;
+  --tag-ink: #ad5136;
+  --r-xl: 20px;
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --sh-card: 0 12px 40px rgba(0, 0, 0, 0.075), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --sh-pop: 0 18px 60px rgba(0, 0, 0, 0.12), 0 3px 10px rgba(0, 0, 0, 0.05);
+  --font:
+    "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC",
+    "Source Han Sans SC", system-ui, sans-serif;
+  --num:
+    "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --side-w: 216px;
+  --rail-w: 300px;
+}

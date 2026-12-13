@@ -1,0 +1,108 @@
+/* Bootstrap 5 组件由构建脚本从工作区同版的官方样式中提取。 */
+:root {
+  --bs-primary: #11685c;
+  --bs-primary-bg-subtle: #e6f3ed;
+  --bs-primary-text-emphasis: #12483e;
+  --bg: var(--bs-tertiary-bg);
+  --side: var(--bs-body-bg);
+  --ink: var(--bs-body-color);
+  --ink2: var(--bs-secondary-color);
+  --ink3: #627083;
+  --blue: var(--bs-primary);
+  --blue-soft: var(--bs-primary-bg-subtle);
+  --line: var(--bs-border-color);
+  --line2: var(--bs-border-color);
+  --fill: var(--bs-tertiary-bg);
+  --fill2: var(--bs-secondary-bg);
+  --r-sm: var(--bs-border-radius);
+  --r-md: var(--bs-border-radius-lg);
+  --r-lg: var(--bs-border-radius-lg);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  --bs-btn-font-size: var(--text-sm);
+  --bs-btn-font-weight: 500;
+}
+.btn-primary {
+  --bs-btn-bg: var(--pine);
+  --bs-btn-border-color: var(--pine);
+  --bs-btn-hover-bg: #095449;
+  --bs-btn-hover-border-color: #095449;
+  --bs-btn-active-bg: #093f38;
+  --bs-btn-active-border-color: #093f38;
+  --bs-btn-disabled-bg: var(--pine);
+  --bs-btn-disabled-border-color: var(--pine);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: #4f9e89;
+  box-shadow: 0 0 0 3px #11685c20;
+}
+.btn-light {
+  --bs-btn-bg: white;
+  --bs-btn-border-color: var(--bs-border-color);
+}
+.btn-ghost {
+  --bs-btn-color: var(--ink2);
+  --bs-btn-hover-bg: var(--fill2);
+  --bs-btn-hover-color: var(--ink);
+}
+.form-control,
+.form-select {
+  font-size: var(--text-base);
+}
+.card {
+  display: block;
+}
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: #f2f7ff;
+  margin-bottom: 0;
+}
+.table > :not(caption) > * > * {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  vertical-align: middle;
+}
+.table thead {
+  --bs-table-bg: var(--bs-tertiary-bg);
+}
+.badge {
+  color: var(--tag-ink);
+  --bs-badge-font-size: var(--text-xs);
+  --bs-badge-font-weight: 500;
+}
+.nav a.on,
+.chips button.on {
+  background: var(--bs-primary);
+  color: white;
+}
+.nav a.on .cnt {
+  color: inherit;
+}
+.w-mode button.on,
+.gender-pick button.on {
+  box-shadow: 0 0 0 2px var(--bs-primary);
+  color: var(--bs-primary-text-emphasis);
+}
+.set-nav button.on,
+.seg button.on {
+  background: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+}
+
+.btn.btn-sm {
+  --bs-btn-font-size: 12.5px;
+}
+.btn.btn-xs {
+  --bs-btn-font-size: 12px;
+  --bs-btn-padding-x: 8px;
+  --bs-btn-padding-y: 0;
+}
+.btn.btn-icon {
+  --bs-btn-padding-x: 0;
+}

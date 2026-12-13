@@ -1,0 +1,139 @@
+/* 共享模板使用 Bootstrap 类名，在此用 Tailwind 实现。 */
+.align-items-center {
+  @apply items-center;
+}
+.align-items-end {
+  @apply items-end;
+}
+.align-items-start {
+  @apply items-start;
+}
+.d-flex {
+  @apply flex;
+}
+.d-grid {
+  @apply grid;
+}
+.d-inline-flex {
+  @apply inline-flex;
+}
+.flex-column {
+  @apply flex-col;
+}
+.flex-wrap {
+  @apply flex-wrap;
+}
+.fw-bold {
+  @apply font-bold;
+}
+.fw-medium {
+  @apply font-medium;
+}
+.fw-normal {
+  @apply font-normal;
+}
+.fw-semibold {
+  @apply font-semibold;
+}
+.gap-1 {
+  @apply gap-1;
+}
+.gap-2 {
+  @apply gap-2;
+}
+.gap-3 {
+  @apply gap-4;
+}
+.justify-content-between {
+  @apply justify-between;
+}
+.justify-content-center {
+  @apply justify-center;
+}
+.justify-content-end {
+  @apply justify-end;
+}
+.mb-0 {
+  @apply mb-0;
+}
+.mb-1 {
+  @apply mb-1;
+}
+.mb-2 {
+  @apply mb-2;
+}
+.mb-3 {
+  @apply mb-4;
+}
+.me-1 {
+  @apply me-1;
+}
+.me-2 {
+  @apply me-2;
+}
+.me-auto {
+  @apply me-auto;
+}
+.ms-1 {
+  @apply ms-1;
+}
+.ms-2 {
+  @apply ms-2;
+}
+.ms-auto {
+  @apply ms-auto;
+}
+.mt-0 {
+  @apply mt-0;
+}
+.mt-1 {
+  @apply mt-1;
+}
+.mt-2 {
+  @apply mt-2;
+}
+.mt-3 {
+  @apply mt-4;
+}
+.mt-auto {
+  @apply mt-auto;
+}
+.overflow-auto {
+  @apply overflow-auto;
+}
+.overflow-hidden {
+  @apply overflow-hidden;
+}
+.p-2 {
+  @apply p-2;
+}
+.pb-3 {
+  @apply pb-4;
+}
+.pe-1 {
+  @apply pe-1;
+}
+.rounded-circle {
+  @apply rounded-full;
+}
+.text-body {
+  @apply text-slate-900;
+}
+.text-center {
+  @apply text-center;
+}
+.text-end {
+  @apply text-end;
+}
+.text-nowrap {
+  @apply text-nowrap;
+}
+.text-start {
+  @apply text-start;
+}
+.w-100 {
+  @apply w-full;
+}
+
+.text-truncate { @apply truncate; }
+.px-2 { @apply px-2; }

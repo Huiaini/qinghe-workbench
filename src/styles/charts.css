@@ -1,0 +1,105 @@
+/* ---------- 图表 ---------- */
+.chart {
+  position: relative;
+}
+.chart svg text {
+  font-family: var(--num);
+}
+.chart .ax {
+  fill: #8b8a85;
+  font-size: 11px;
+}
+.chart .ax-cn {
+  fill: #8b8a85;
+  font-size: 11.5px;
+  font-family: var(--font);
+}
+.chart .lab {
+  fill: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.chart .grid {
+  stroke: #ecebe6;
+}
+.chart .base {
+  stroke: #cfcec7;
+}
+.chart .hot {
+  cursor: default;
+}
+.chart .hot:hover + .mk,
+.chart .mk.on {
+  stroke-width: 3;
+}
+.legend {
+  display: flex;
+  gap: var(--space-lg);
+  font-size: var(--text-xs);
+  color: var(--ink2);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.legend i.sq {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.tip {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--sh-pop);
+  padding: var(--space-sm) 11px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  opacity: 0;
+  transition: opacity 0.1s;
+  max-width: 260px;
+}
+.tip.on {
+  opacity: 1;
+}
+.tip b {
+  font-weight: 650;
+}
+.tip .tk {
+  color: var(--ink3);
+}
+.stat-row {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-md);
+}
+.small-mult {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 18px;
+}
+.sm-cell .t {
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+.sm-cell .t span {
+  font-weight: 400;
+  color: var(--ink3);
+  font-family: var(--num);
+}
+.warn-list {
+  gap: 6px;
+}

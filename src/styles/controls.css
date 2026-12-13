@@ -1,0 +1,206 @@
+/* ---------- 通用组件 ---------- */
+.btn-xs {
+  height: 24px;
+  padding: 0 9px;
+  font-size: var(--text-xs);
+}
+.btn-icon {
+  width: 34px;
+  padding: 0;
+}
+.badge {
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+}
+.badge.gray {
+  background: var(--fill);
+  color: var(--ink2);
+}
+.badge.blue {
+  background: var(--blue-soft);
+  color: #1f63c7;
+}
+.badge.red {
+  background: var(--red-soft);
+  color: #c23a2e;
+}
+.badge.amber {
+  background: var(--amber-soft);
+  color: #a86c00;
+}
+.badge.green {
+  background: var(--green-soft);
+  color: #167a45;
+}
+.seg {
+  display: inline-flex;
+  background: var(--fill);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.seg button:hover {
+  color: var(--ink);
+}
+.seg button.on {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+}
+.seg.light button.on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.field > label,
+.flabel {
+  font-size: var(--text-sm);
+  color: var(--ink);
+  font-weight: 500;
+}
+.field > label .req {
+  color: var(--red);
+  margin-left: 2px;
+}
+.field .hint {
+  font-size: var(--text-xs);
+  color: var(--ink3);
+}
+textarea.form-control {
+  min-height: 84px;
+  resize: vertical;
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.chk input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
+  margin: 0;
+}
+.tags,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--fill);
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.chips button:hover {
+  color: var(--ink);
+  background: var(--fill2);
+}
+.chips button.on {
+  background: var(--ink);
+  color: #fff;
+}
+.hr {
+  height: 1px;
+  background: var(--line);
+  margin: var(--space-lg) 0;
+}
+.empty {
+  text-align: center;
+  padding: 34px var(--space-md);
+  color: var(--ink3);
+  font-size: var(--text-sm);
+}
+.empty .ava {
+  margin: 0 auto var(--space-sm);
+  opacity: 0.35;
+}
+.kbd {
+  font-family: var(--num);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--fill);
+  color: var(--ink2);
+}
+
+/* ---------- 页面通用 ---------- */
+.page {
+  height: 100%;
+  overflow-y: auto;
+  padding: 26px 34px 40px;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+.page-desc {
+  font-size: var(--text-sm);
+  color: var(--ink3);
+}
+.page-head .grow {
+  flex: 1;
+}
+.card {
+  padding: 20px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.panel-sub {
+  font-size: 12.5px;
+  color: var(--ink3);
+  margin: 0 0 14px;
+}
+.grid2,
+.grid3,
+.row2,
+.row3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid3,
+.row3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid2,
+.grid3 {
+  gap: var(--space-lg);
+}
+.row2,
+.row3 {
+  column-gap: 14px;
+}
