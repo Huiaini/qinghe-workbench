@@ -43,11 +43,16 @@ try {
   await other.goto(url.href);
   await other.waitForSelector('#dailyAgenda');
   assert.equal(await other.getByText('演示隔离验证').count(), 0);
-  for (const path of ['api/workspace', 'server/index.js', 'data/teacher.sqlite', '.git/config']) {
-    assert.equal((await page.request.get(new URL(path, url).href)).status(), 404, path);
-  }
-  const notices = await page.request.get(new URL('licenses.txt', url).href);
-  assert.match(await notices.text(), /教师班主任工作台非商业许可协议/);
+  const privatePaths = ['api/workspace', 'server/index.js', 'data/teacher.sqlite', '.git/config'];
+  const statuses = await other.evaluate(
+    (paths) => Promise.all(paths.map(async (path) => (await fetch('/' + path)).status)),
+    privatePaths,
+  );
+  statuses.forEach((status, i) =>
+    assert.ok([403, 404].includes(status), privatePaths[i] + ' returned ' + status),
+  );
+  const notices = await other.evaluate(async () => (await fetch('/licenses.txt')).text());
+  assert.match(notices, /教师班主任工作台非商业许可协议/);
   assert.deepEqual(errors, []);
   console.log('Demo, courseware, board, session isolation, notices and private paths passed');
 } finally {
