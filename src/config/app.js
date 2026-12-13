@@ -8,3 +8,5 @@ var STORE_KEY = 'bzr-workbench-v2';
 var LEGACY_KEYS = ['bzr-workbench-v1', 'rk-workbench-v1'];
 
 export { STORE_KEY, LEGACY_KEYS, VERSION };
+
+export const onlineDemo = globalThis.document?.documentElement?.dataset?.storage === 'demo';

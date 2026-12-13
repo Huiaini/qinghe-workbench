@@ -1,5 +1,5 @@
 import { createApp, type App } from 'vue';
-import { STORE_KEY, LEGACY_KEYS } from '../config/app.js';
+import { STORE_KEY, LEGACY_KEYS, onlineDemo } from '../config/app.js';
 import { workspaceFile } from '../config/distribution.js';
 import { initTheme } from '../themes/index.js';
 import Welcome from './Welcome.vue';
@@ -32,7 +32,7 @@ function load() {
   }));
 }
 function needsWorkspace() {
-  if (document.documentElement.dataset.storage === 'sqlite') return true;
+  if (onlineDemo || document.documentElement.dataset.storage === 'sqlite') return true;
   try {
     return [STORE_KEY, ...LEGACY_KEYS].some((key) => key in localStorage);
   } catch {

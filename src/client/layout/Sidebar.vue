@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onlineDemo } from '../../config/app.js';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useWorkspace, useEngine } from '../runtime';
@@ -82,7 +83,11 @@ function toggle(key: string, links: LinkItem[]) {
       <div v-if="!side.chats.length" class="muted wb-text-xs px-2">还没有对话</div>
     </div>
     <div class="side-foot">
-      <div v-if="side.demo" class="side-demo">
+      <div v-if="onlineDemo" class="side-demo">
+        <b>在线演示 · 仅供体验</b>请勿录入真实资料或密钥。在线 AI 已停用。
+        <a class="btn btn-xs btn-light" href="/licenses.txt" target="_blank" rel="noopener">版权与许可</a>
+      </div>
+      <div v-else-if="side.demo" class="side-demo">
         <b>正在查看示例数据</b>试用结束后可换成自己的班级。<button
           class="btn btn-xs btn-primary"
           data-act="demo-clear"

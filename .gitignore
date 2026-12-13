@@ -16,3 +16,5 @@ dist/
 # Only the curated previews are part of this distribution.
 /screenshots/*.png
 /screenshots/*.jpg
+
+.cloudflare/

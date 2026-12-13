@@ -1,3 +1,5 @@
+import { onlineDemo } from './config/app.js';
+import { demoState } from './data/demo.js';
 import './components/formula.js';
 import './views/classroom.js';
 import { daily, tasks, addTask, checkTask, switchCls } from './views/daily.js';
@@ -45,7 +47,8 @@ async function boot(client) {
   });
   try {
     const initial = await storage.connect?.();
-    replaceState(load(storage, initial));
+    const saved = load(storage, initial);
+    replaceState(saved ?? (onlineDemo ? demoState() : null));
   } catch {
     client.dismiss();
     document.getElementById('recovery').hidden = false;
