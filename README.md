@@ -1,5 +1,9 @@
 # 青禾教学台 Plus · 7.0.0-alpha.1
 
+**[打开在线演示 ↗](https://qinghe-workbench.pages.dev/)** · [查看学生名单](https://qinghe-workbench.pages.dev/#/students) · [查看课表](https://qinghe-workbench.pages.dev/#/timetable)
+
+演示站直接打开虚拟班级，建议使用桌面浏览器。主数据保存在当前标签页，刷新可继续体验。媒体缓存与样式偏好可能保留在浏览器中。在线 AI 已停用，请勿输入真实师生信息或密钥。
+
 面向教师的本地工作台，集中查看课表、作业和待办。使用 Vue 3、TypeScript、Pinia 与 SQLite，保留浏览器离线入口。
 
 **源码公开，整套应用限非商业使用。** 原作 © 2026 赛博老爸，青禾改编 © 2026 [yanyu03](https://github.com/yanyu03)。独立的 [JSON Snapshot 模块](packages/json-snapshot/) 可按 MIT 复用。详见 [许可边界](NOTICE.md) 和 [原协议](LICENSE)。
@@ -15,6 +19,10 @@ npm ci
 npm run build
 npm start
 ```
+
+### Cloudflare Pages 演示站
+
+使用 Node.js 24，构建命令为 `npm run build:demo`，输出目录为 `dist/demo`。只发布该目录，保留 `_headers` 和许可文本。无需部署 SQLite、AI 代理或任何密钥。可用 `node tests/demo.js https://qinghe-workbench.pages.dev/` 验证线上交互与数据隔离。
 
 公开版的诗词课件默认无背景配乐。演示请使用虚构数据，请勿提交真实师生资料、数据库、API 密钥或备份。
 
