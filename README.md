@@ -10,6 +10,67 @@
 
 ![青禾教学台今日安排，使用虚构示例数据](screenshots/preview/daily.png)
 
+## 本 fork 的改动：云端持久化与秘钥空间
+
+本 fork 在上游基础上增加了可部署到 **Cloudflare Workers + D1** 的正式版：数据不再只存在浏览器或本机，而是存在云端，用一个自己设置的**秘钥**打开你那一份工作台。原版的浏览器模式与本机 SQLite 模式仍然保留，下面的差异只在云端构建（`data-storage="sqlite"`）中生效。
+
+### 和原版的区别
+
+| 部分 | 原版 | 本 fork 的云端模式 |
+|---|---|---|
+| 数据存储 | 浏览器 localStorage / IndexedDB，或本机 `data/teacher.sqlite` | Cloudflare D1，Worker 提供 `/api/workspace` |
+| 进入方式 | 直接打开 | 输入自己的秘钥；秘钥经 HMAC 派生为空间标识，服务端不存明文 |
+| 多设备 | 各自独立，靠导出备份迁移 | 同一个秘钥，任何设备打开都是同一份数据 |
+| 数据隔离 | 无账号概念 | 按秘钥划分空间，不同秘钥互相读不到 |
+| 并发写入 | 事务 + 行级比对 + 版本号 | 版本号乐观锁，冲突返回 409 并提示先备份 |
+| 退出 | 无 | 侧边栏「退出并锁定」+ 闲置自动退出（默认 30 分钟，可调） |
+| 会话 | 无 | `HttpOnly` + `Secure` + `SameSite=Lax` Cookie，默认关闭浏览器失效，可勾选保持 30 天 |
+| 保存提示 | 「正在保存到 SQLite…」 | 「正在保存…」→「已保存」，失败时说明是网络还是版本冲突 |
+
+### 新增和改动的位置
+
+新增：
+
+- `worker/index.js`：Worker 入口。秘钥登录、会话校验、`/api/workspace` 的读与写；静态资源也先经过它做校验。
+- `src/services/lock.js`：退出锁定与闲置自动退出。
+- `prod.js`：`npm run build:prod` 用它产出 `dist/prod`（带 `data-storage="sqlite"` 的正式版）。
+- `wrangler.example.jsonc`：部署模板。真实的 `wrangler.jsonc` 含 D1 database_id 与自定义域名，已被 `.gitignore` 忽略，不入库。
+
+改动：
+
+- `src/services/sqlite.js`：会话过期（401）时回到登录页而不是显示「无法读取数据」；保存状态文案改为云端口径。
+- `src/components/shell.js`、`src/client/layout/Sidebar.vue`、`src/views/settings.js`、`src/stores/schema.js`、`src/styles/layout.css`：退出锁定入口、「安全与退出」设置面板、闲置时长字段与样式。
+- `src/main.js`：连接失败提示与存储失败 toast 改为云端表述。
+- `package.json`：增加 `build:prod`。
+
+### 部署
+
+按 `wrangler.example.jsonc` 顶部注释操作。要点：
+
+1. 复制 `wrangler.example.jsonc` 为 `wrangler.jsonc`
+2. `npx wrangler d1 create qinghe-workspace`，把输出的 `database_id` 填进去
+3. 换成自己的自定义域名；不想绑域名就删掉 `routes`，用 `*.workers.dev` 访问
+4. 设置访问口令：`printf '你的秘钥' | npx wrangler secret put ACCESS_PASSCODE`
+5. `npm run build:prod && npx wrangler deploy`
+
+表结构由 Worker 在首次请求时自动创建，不需要手动导入 SQL。`run_worker_first` 为 true 时必须保留 `assets.binding`，否则 Worker 拿不到 `env.ASSETS`，页面会 500。
+
+### 与原版「数据与隐私」的差异
+
+后文「六、数据与隐私」描述的是原版的浏览器与本机 SQLite 模式（「不会上传到任何服务器」）。云端模式下这点不同，以本节为准：
+
+- 班级、学生名单、成绩、考勤、作业、题库、知识库、教案等，全部写入 Cloudflare D1，属于第三方托管存储，不再是「只在本机」。
+- 课件里的图片、音频、视频仍存在**当前浏览器**的 IndexedDB，不上传。换设备后需要靠应用内备份迁移，或重新上传。
+- 秘钥不存明文，只存 HMAC 派生的空间标识；但数据本身在 D1 里是明文 JSON，持有该 Cloudflare 账号的人技术上可读。这不属于端到端加密。
+- 拿到链接但没有秘钥的人读不到任何内容：页面、接口和 js/css 都要先通过会话校验。
+
+### 已知限制
+
+- 没有账号体系，秘钥就是唯一凭据。秘钥泄露等于那份数据泄露，且服务端无法追回或撤销，只能换秘钥另建空间。
+- 忘记秘钥无法找回。请定期在「设置 → 数据与备份」导出备份。
+- 多设备同时编辑不做实时同步：打开时拉一次全量快照，改动增量写回。另一台设备要刷新才能看到新数据；同时写入会有一方收到 409 提示。
+- 共用电脑上，会话 Cookie 有效期内再次打开会直接进入。离开前点「退出并锁定」，或把闲置自动退出调到 15 分钟。
+
 ### 从源码启动
 
 安装 Node.js 24 后执行以下命令。浏览器入口可以直接打开构建后的 index.html。启动 SQLite 服务后使用终端显示的本机地址。
