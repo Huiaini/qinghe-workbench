@@ -34,13 +34,18 @@ import { onStorageFailure, flush, replaceState, S, save } from './stores/session
 import { UI } from './components/shell.js';
 import { load } from './stores/load.js';
 import { storage } from './services/storage.js';
+import { installIdleLock } from './services/lock.js';
 import './views/courseware.js';
 import { defaultState } from './stores/schema.js';
 import { start } from './views/welcome.js';
 import { hrCls } from './stores/homeroom.js';
 async function boot(client) {
   UI.client = client;
-  onStorageFailure(() => UI.toast('本机保存失败，请在关闭前到设置导出备份'));
+  onStorageFailure(() =>
+    UI.toast(
+      storage.sqlite ? '保存失败，请检查网络；离开前先到设置导出备份' : '本机保存失败，请在关闭前到设置导出备份',
+    ),
+  );
   window.addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) flush();
@@ -56,7 +61,7 @@ async function boot(client) {
     try {
       raw = storage.read();
       if (storage.sqlite && !raw) {
-        document.querySelector('#recovery p').textContent = '无法连接本机数据库，请检查服务后刷新。';
+        document.querySelector('#recovery p').textContent = '无法连接云端数据，请检查网络后刷新。';
         document.getElementById('download').hidden = true;
         return;
       }
@@ -81,6 +86,7 @@ async function boot(client) {
     return;
   }
   UI.shell();
+  installIdleLock();
   if (S.from) {
     // 刚从旧版接过来的数据：提示一次，并存成新版
     var msg = {

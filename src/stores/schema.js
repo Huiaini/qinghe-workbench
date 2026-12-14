@@ -152,6 +152,7 @@ function defaultState() {
         temp: 0.7,
       },
       mm: mmDefault(),
+      lockMins: 30, // 闲置多少分钟自动退出（0 = 不自动退出）
       lastBackup: 0,
       onboarded: false,
       maskSeq: 0,

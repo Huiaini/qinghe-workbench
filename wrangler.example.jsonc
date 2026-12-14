@@ -1,0 +1,39 @@
+// Cloudflare Workers 部署配置模板
+//
+// 用法：
+//   1. 复制本文件为 wrangler.jsonc（真实配置已被 .gitignore 忽略，不会提交）
+//   2. 创建 D1 数据库：npx wrangler d1 create qinghe-workspace
+//   3. 把上一步输出的 database_id 填到下面的 database_id
+//   4. 把 routes 里的域名换成你自己的（不想绑域名就整段删掉，用 *.workers.dev）
+//   5. 设置访问口令：printf '你的口令' | npx wrangler secret put ACCESS_PASSCODE
+//   6. 构建并部署：npm run build:prod && npx wrangler deploy
+//
+// 表结构由 worker/index.js 在首次请求时自动创建，无需手动导入 SQL。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qinghe-workbench",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist/prod",
+    // run_worker_first 时 Worker 需通过 env.ASSETS 转发静态资源，必须显式绑定
+    "binding": "ASSETS",
+    // 单页应用 + 自定义 404 页面
+    "not_found_handling": "single-page-application",
+    "html_handling": "auto-trailing-slash",
+    // 全部请求先进 Worker 做口令校验，通过后再交给静态资源
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "qinghe_workspace",
+      "database_name": "qinghe-workspace",
+      "database_id": "<YOUR_D1_DATABASE_ID>"
+    }
+  ],
+  // 换成你自己的自定义域名
+  "routes": [{ "pattern": "your-domain.example.com", "custom_domain": true }],
+  "observability": {
+    "enabled": true
+  }
+}

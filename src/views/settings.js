@@ -41,6 +41,7 @@ var SET_SECS = [
   ['teach', '成绩线与点评'],
   ['ai', 'AI 设置'],
   ['data', '数据与备份'],
+  ['secure', '安全与退出'],
   ['about', '关于'],
 ];
 
@@ -106,6 +107,11 @@ UI.inp['set'] = function (el) {
   setPath(path, v);
   save();
   if (/teacher\.name|teacher\.subject/.test(path)) UI.refreshSide();
+};
+UI.inp['lock-mins'] = function (el) {
+  S.settings.lockMins = Number(el.value) || 0;
+  save();
+  UI.toast(S.settings.lockMins ? '闲置 ' + S.settings.lockMins + ' 分钟后自动退出' : '已关闭闲置自动退出');
 };
 function renderSetBody() {
   var st = S.settings,
@@ -522,7 +528,7 @@ function renderSetBody() {
       '<button class="btn btn-primary btn-sm" data-act="backup">' +
       ICON.down +
       '现在导出备份</button></div></div></div>' +
-      '<div class="card set-sec mb-3"><div class="card-title">数据与备份</div><div class="panel-sub">' + (storage.sqlite ? '主数据保存在本机 SQLite，图片和媒体保存在当前浏览器。' : '主数据和素材保存在当前浏览器。') + '清理浏览器数据、换电脑、升级新版本前，请先导出备份。</div>' +
+      '<div class="card set-sec mb-3"><div class="card-title">数据与备份</div><div class="panel-sub">' + (storage.sqlite ? '主数据保存在云端（修改后自动保存），图片和媒体保存在当前浏览器。' : '主数据和素材保存在当前浏览器。') + '清理浏览器数据、换电脑、升级新版本前，请先导出备份。</div>' +
       '<div class="info-grid d-grid mb-3"><div class="k">当前数据</div><div>' +
       S.classes.length +
       ' 个班 · ' +
@@ -559,7 +565,7 @@ function renderSetBody() {
       '</div>' +
       '<div class="k">存储状态</div><div>' +
       (storage.ok()
-        ? (storage.sqlite?'SQLite · 本机数据库':'浏览器 · 本地存储')
+        ? (storage.sqlite?'云端 · 自动保存':'浏览器 · 本地存储')
         : '<span class="dn">本机写入失败，请及时导出备份</span>') +
       '</div></div>' +
       '<div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" data-act="backup">' +
@@ -570,6 +576,43 @@ function renderSetBody() {
       '<div class="card set-sec mb-3"><div class="card-title">重新开始</div><div class="panel-sub">以下操作会覆盖当前数据，建议先导出备份</div><div class="d-flex gap-2 flex-wrap"><button class="btn btn-light" data-act="load-demo">载入示例数据</button><button class="btn btn-light" data-act="wipe" style="color:var(--red)">' +
       ICON.trash +
       '清空全部数据</button></div></div>';
+  } else if (SetP.sec === 'secure') {
+    var lockMins = Number(st.lockMins);
+    if (!isFinite(lockMins) || lockMins < 0) lockMins = 30;
+    var options = [0, 15, 30, 60, 120]
+      .map(function (v) {
+        return (
+          '<option value="' + v + '"' + (lockMins === v ? ' selected' : '') + '>' +
+          (v ? v + ' 分钟没有操作就退出' : '不自动退出') +
+          '</option>'
+        );
+      })
+      .join('');
+    h +=
+      '<div class="card set-sec mb-3"><div class="card-title">安全与退出</div><div class="panel-sub">' +
+      (storage.sqlite
+        ? '这个工作台用你自己的秘钥打开。默认关闭浏览器就退出，下次打开要重新输秘钥；在登录页勾选「在这台设备上保持登录」才会 30 天免输。在办公室、机房这类共用电脑上用，离开前点下面的「退出并锁定」。'
+        : '当前是本地文件版：数据存在这台电脑的浏览器里，没有登录会话可退出。换电脑或清理浏览器数据前请先导出备份。') +
+      '</div>' +
+      '<div class="info-grid d-grid mb-3"><div class="k">当前状态</div><div>' +
+      (storage.sqlite
+        ? '已解锁 · 本浏览器'
+        : '本地文件模式 · 无秘钥') +
+      '</div>' +
+      '<div class="k">闲置自动退出</div><div>' +
+      (storage.sqlite
+        ? '<select class="form-control" style="max-width:230px" data-inp="lock-mins">' + options + '</select>'
+        : '<span class="muted">不适用</span>') +
+      '</div></div>' +
+      (storage.sqlite
+        ? '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-bottom:14px">' +
+          '退出后这台设备需要重新输入秘钥，别人接手电脑只能看到登录页；数据已存在云端，不会丢。' +
+          '关闭浏览器等同退出（会话 Cookie 不落地）；闲置退出则是防止忘记关浏览器：到时间没有任何操作（点按、滚动、打字）就自动锁上。</div>' +
+          '<div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" data-act="lock">' +
+          ICON.lock +
+          '退出并锁定</button></div>'
+        : '') +
+      '</div>';
   } else if (SetP.sec === 'about') {
     h +=
       '<div class="card set-sec mb-3"><div class="d-flex align-items-center" style="gap:14px">' +

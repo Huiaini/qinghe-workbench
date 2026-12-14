@@ -12,6 +12,8 @@ const store = useWorkspace(),
   route = useRoute();
 const icons = api.icons;
 const side = computed(() => store.side!);
+// 只有服务端会话版才有「退出」：本地文件版没有会话可撤销
+const authed = document.documentElement.dataset.storage === 'sqlite';
 function active(links: LinkItem[]) {
   return links.some((link) => link.page === route.name);
 }
@@ -96,13 +98,24 @@ function toggle(key: string, links: LinkItem[]) {
         </button>
       </div>
       <nav class="nav"><NavItem :item="settings" /></nav>
-      <button class="me" data-act="go" :data-page="settings.page" data-sec="profile">
-        <Artwork :svg="side.avatar" />
-        <div>
-          <div class="me-name fw-semibold">{{ side.name }}</div>
-          <div class="me-sub">{{ side.profile }}</div>
-        </div>
-      </button>
+      <div class="me-row">
+        <button class="me" data-act="go" :data-page="settings.page" data-sec="profile">
+          <Artwork :svg="side.avatar" />
+          <div>
+            <div class="me-name fw-semibold">{{ side.name }}</div>
+            <div class="me-sub">{{ side.profile }}</div>
+          </div>
+        </button>
+        <button
+          v-if="authed"
+          class="side-lock"
+          data-act="lock"
+          title="退出并锁定：之后需要输入秘钥"
+          aria-label="退出并锁定"
+        >
+          <Artwork :svg="icons.lock" />
+        </button>
+      </div>
       <div class="sign">基于 @赛博老爸 原作改编</div>
     </div>
   </aside>

@@ -18,3 +18,11 @@ dist/
 /screenshots/*.jpg
 
 .cloudflare/
+
+# 本地开发密钥与 wrangler 状态，含访问口令，不得提交
+.dev.vars
+.wrangler/
+
+# 真实部署配置（含 D1 database_id 与自定义域名），只在本地保留
+# 模板见 wrangler.example.jsonc
+/wrangler.jsonc

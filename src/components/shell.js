@@ -5,6 +5,7 @@ import { allStudents, stuClsName } from '../stores/classes.js';
 import { ART } from './art.js';
 import { stuColor, uniColor } from '../stores/schema.js';
 import { hrCls } from '../stores/homeroom.js';
+import { lockNow } from '../services/lock.js';
 /* =========================================================
    UI · 外壳、路由、弹窗、抽屉、提示、事件委托
    ========================================================= */
@@ -406,6 +407,18 @@ UI.act['go'] = function (el) {
   UI.closeModal();
   if (p === UI.page && def && def.home && el.closest('.nav')) def.home(); // 已经在这一页，又点了左边的菜单：回到这一页的首页
   UI.go(p, { sec: el.getAttribute('data-sec') || null });
+};
+UI.act['lock'] = function () {
+  // 退出前确认一次：避免误点把正在编辑的内容打断
+  UI.confirm(
+    '退出并锁定？',
+    '退出后这台设备需要重新输入秘钥才能打开，已保存的数据不受影响。在共用电脑上用完，建议退出再离开。',
+    '退出',
+    function () {
+      lockNow();
+    },
+    false,
+  );
 };
 UI.act['modal-close'] = function () {
   UI.closeModal();
